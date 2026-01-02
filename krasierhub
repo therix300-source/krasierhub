@@ -1,0 +1,723 @@
+local l_Players_0 = game:GetService("Players");
+local l_TweenService_0 = game:GetService("TweenService");
+local l_HttpService_0 = game:GetService("HttpService");
+local l_RunService_0 = game:GetService("RunService");
+local l_UserInputService_0 = game:GetService("UserInputService");
+local l_PlayerGui_0 = l_Players_0.LocalPlayer:WaitForChild("PlayerGui");
+local function v8() --[[ Line: 0 ]] --[[ Name:  ]]
+    -- upvalues: l_PlayerGui_0 (ref)
+    local l_status_0, l_result_0 = pcall(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        return game:GetService("CoreGui");
+    end);
+    if l_status_0 then
+        return l_result_0;
+    else
+        return l_PlayerGui_0;
+    end;
+end;
+local v9 = {
+    English = "https://v0-supabase-secure-storage.vercel.app/api/script/643094bcf591674920d177d8446ad583", 
+    Spanish = "https://v0-supabase-secure-storage.vercel.app/api/script/2e6380a68fdcb623ad6e24663b3539a3", 
+    French = "https://v0-supabase-secure-storage.vercel.app/api/script/6af058ac2bca885f5f49dfb7b7a5bc79", 
+    Russian = "https://v0-supabase-secure-storage.vercel.app/api/script/6f33b4b5624d47ce8317a98a61425ccf", 
+    German = "https://v0-supabase-secure-storage.vercel.app/api/script/7f8dfe78b41250c2f361ebb4b4ee9ec6", 
+    Japanese = "https://v0-supabase-secure-storage.vercel.app/api/script/d1afaae81db7af20856c46d2a9072e76", 
+    Vietnamese = "https://v0-supabase-secure-storage.vercel.app/api/script/7446c9c47dfa24d41f29229a60885cd8", 
+    Filipino = "https://v0-supabase-secure-storage.vercel.app/api/script/cc84b797925cc48509b6967bc960b9d7", 
+    Portuguese = "https://v0-supabase-secure-storage.vercel.app/api/script/d1b6c6c6d40d56d6d3054f4aa36f5711"
+};
+local v10 = "wrasierHub_" .. game.GameId .. "_Settings";
+local v11 = true;
+local v12 = nil;
+local v13 = 1;
+local _ = 0.5;
+local _ = 2;
+local function v41() --[[ Line: 0 ]] --[[ Name:  ]]
+    -- upvalues: v8 (ref), l_TweenService_0 (ref), v12 (ref), v10 (ref)
+    local l_ScreenGui_0 = Instance.new("ScreenGui");
+    l_ScreenGui_0.Name = "KrasierHub_Notification";
+    l_ScreenGui_0.Parent = v8();
+    l_ScreenGui_0.ZIndexBehavior = Enum.ZIndexBehavior.Sibling;
+    pcall(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: l_ScreenGui_0 (ref)
+        l_ScreenGui_0.IgnoreGuiInset = true;
+    end);
+    local v17 = 300;
+    local v18 = 90;
+    local l_Frame_0 = Instance.new("Frame");
+    l_Frame_0.Name = "NotificationFrame";
+    l_Frame_0.Size = UDim2.new(0, v17, 0, v18);
+    l_Frame_0.Position = UDim2.new(1, 20, 0, 20);
+    l_Frame_0.BackgroundColor3 = Color3.fromRGB(25, 30, 45);
+    l_Frame_0.BackgroundTransparency = 0.05;
+    l_Frame_0.BorderSizePixel = 0;
+    l_Frame_0.Parent = l_ScreenGui_0;
+    local l_UICorner_0 = Instance.new("UICorner");
+    l_UICorner_0.CornerRadius = UDim.new(0, 14);
+    l_UICorner_0.Parent = l_Frame_0;
+    local l_Frame_1 = Instance.new("Frame");
+    l_Frame_1.Name = "NotificationShadow";
+    l_Frame_1.Size = UDim2.new(1, 25, 1, 25);
+    l_Frame_1.Position = UDim2.new(0, -12, 0, -10);
+    l_Frame_1.BackgroundColor3 = Color3.fromRGB(0, 0, 0);
+    l_Frame_1.BackgroundTransparency = 0.7;
+    l_Frame_1.ZIndex = l_Frame_0.ZIndex - 1;
+    l_Frame_1.BorderSizePixel = 0;
+    l_Frame_1.Parent = l_Frame_0;
+    local l_UICorner_1 = Instance.new("UICorner");
+    l_UICorner_1.CornerRadius = UDim.new(0, 18);
+    l_UICorner_1.Parent = l_Frame_1;
+    local l_UIGradient_0 = Instance.new("UIGradient");
+    l_UIGradient_0.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(120, 80, 200)), 
+        ColorSequenceKeypoint.new(0.5, Color3.fromRGB(80, 120, 220)), 
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(60, 100, 180))
+    });
+    l_UIGradient_0.Rotation = 45;
+    l_UIGradient_0.Parent = l_Frame_0;
+    local l_UIStroke_0 = Instance.new("UIStroke");
+    l_UIStroke_0.Color = Color3.fromRGB(140, 160, 255);
+    l_UIStroke_0.Transparency = 0.2;
+    l_UIStroke_0.Thickness = 2;
+    l_UIStroke_0.ApplyStrokeMode = Enum.ApplyStrokeMode.Border;
+    l_UIStroke_0.Parent = l_Frame_0;
+    local l_TextLabel_0 = Instance.new("TextLabel");
+    l_TextLabel_0.Name = "QuestionText";
+    l_TextLabel_0.Size = UDim2.new(1, -25, 0, 35);
+    l_TextLabel_0.Position = UDim2.new(0, 12, 0, 10);
+    l_TextLabel_0.BackgroundTransparency = 1;
+    l_TextLabel_0.Text = "Reset language settings?";
+    l_TextLabel_0.TextColor3 = Color3.fromRGB(255, 255, 255);
+    l_TextLabel_0.TextSize = 14;
+    l_TextLabel_0.Font = Enum.Font.GothamBold;
+    l_TextLabel_0.TextScaled = false;
+    l_TextLabel_0.Parent = l_Frame_0;
+    local l_UIStroke_1 = Instance.new("UIStroke");
+    l_UIStroke_1.Color = Color3.fromRGB(180, 200, 255);
+    l_UIStroke_1.Thickness = 0.8;
+    l_UIStroke_1.Transparency = 0.4;
+    l_UIStroke_1.Parent = l_TextLabel_0;
+    local l_Frame_2 = Instance.new("Frame");
+    l_Frame_2.Name = "ButtonFrame";
+    l_Frame_2.Size = UDim2.new(1, -25, 0, 35);
+    l_Frame_2.Position = UDim2.new(0, 12, 1, -50);
+    l_Frame_2.BackgroundTransparency = 1;
+    l_Frame_2.Parent = l_Frame_0;
+    local l_TextButton_0 = Instance.new("TextButton");
+    l_TextButton_0.Name = "YesButton";
+    l_TextButton_0.Size = UDim2.new(0, 70, 1, 0);
+    l_TextButton_0.Position = UDim2.new(0, 0, 0, 0);
+    l_TextButton_0.BackgroundColor3 = Color3.fromRGB(80, 200, 100);
+    l_TextButton_0.BackgroundTransparency = 0.1;
+    l_TextButton_0.BorderSizePixel = 0;
+    l_TextButton_0.Text = "YES";
+    l_TextButton_0.TextColor3 = Color3.fromRGB(255, 255, 255);
+    l_TextButton_0.TextSize = 13;
+    l_TextButton_0.Font = Enum.Font.GothamBold;
+    l_TextButton_0.Parent = l_Frame_2;
+    local l_UICorner_2 = Instance.new("UICorner");
+    l_UICorner_2.CornerRadius = UDim.new(0, 10);
+    l_UICorner_2.Parent = l_TextButton_0;
+    local l_UIStroke_2 = Instance.new("UIStroke");
+    l_UIStroke_2.Color = Color3.fromRGB(120, 240, 140);
+    l_UIStroke_2.Thickness = 1.2;
+    l_UIStroke_2.Transparency = 0.3;
+    l_UIStroke_2.Parent = l_TextButton_0;
+    local l_TextButton_1 = Instance.new("TextButton");
+    l_TextButton_1.Name = "NoButton";
+    l_TextButton_1.Size = UDim2.new(0, 70, 1, 0);
+    l_TextButton_1.Position = UDim2.new(0, 80, 0, 0);
+    l_TextButton_1.BackgroundColor3 = Color3.fromRGB(220, 80, 100);
+    l_TextButton_1.BackgroundTransparency = 0.1;
+    l_TextButton_1.BorderSizePixel = 0;
+    l_TextButton_1.Text = "NO";
+    l_TextButton_1.TextColor3 = Color3.fromRGB(255, 255, 255);
+    l_TextButton_1.TextSize = 13;
+    l_TextButton_1.Font = Enum.Font.GothamBold;
+    l_TextButton_1.Parent = l_Frame_2;
+    local l_UICorner_3 = Instance.new("UICorner");
+    l_UICorner_3.CornerRadius = UDim.new(0, 10);
+    l_UICorner_3.Parent = l_TextButton_1;
+    local l_UIStroke_3 = Instance.new("UIStroke");
+    l_UIStroke_3.Color = Color3.fromRGB(255, 120, 140);
+    l_UIStroke_3.Thickness = 1.2;
+    l_UIStroke_3.Transparency = 0.3;
+    l_UIStroke_3.Parent = l_TextButton_1;
+    local _ = 5;
+    local l_Frame_3 = Instance.new("Frame");
+    l_Frame_3.Name = "TimerBar";
+    l_Frame_3.Size = UDim2.new(1, 0, 0, 3);
+    l_Frame_3.Position = UDim2.new(0, 0, 1, -3);
+    l_Frame_3.BackgroundColor3 = Color3.fromRGB(100, 180, 255);
+    l_Frame_3.BorderSizePixel = 0;
+    l_Frame_3.Parent = l_Frame_0;
+    local l_UICorner_4 = Instance.new("UICorner");
+    l_UICorner_4.CornerRadius = UDim.new(0, 1);
+    l_UICorner_4.Parent = l_Frame_3;
+    l_TweenService_0:Create(l_Frame_0, TweenInfo.new(0.6, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Position = UDim2.new(1, -v17 - 20, 0, 20)
+    }):Play();
+    local v37 = l_TweenService_0:Create(l_Frame_3, TweenInfo.new(5, Enum.EasingStyle.Linear, Enum.EasingDirection.Out), {
+        Size = UDim2.new(0, 0, 0, 3)
+    });
+    v37:Play();
+    local function v39() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: l_TweenService_0 (ref), l_Frame_0 (ref), l_ScreenGui_0 (ref)
+        local v38 = l_TweenService_0:Create(l_Frame_0, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {
+            Position = UDim2.new(1, 20, 0, 20)
+        });
+        v38:Play();
+        v38.Completed:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+            -- upvalues: l_ScreenGui_0 (ref)
+            l_ScreenGui_0:Destroy();
+        end);
+    end;
+    l_TextButton_0.MouseEnter:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: l_TweenService_0 (ref), l_TextButton_0 (ref)
+        l_TweenService_0:Create(l_TextButton_0, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+            BackgroundTransparency = 0, 
+            TextColor3 = Color3.fromRGB(255, 255, 255)
+        }):Play();
+    end);
+    l_TextButton_0.MouseLeave:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: l_TweenService_0 (ref), l_TextButton_0 (ref)
+        l_TweenService_0:Create(l_TextButton_0, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+            BackgroundTransparency = 0.1, 
+            TextColor3 = Color3.fromRGB(255, 255, 255)
+        }):Play();
+    end);
+    l_TextButton_1.MouseEnter:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: l_TweenService_0 (ref), l_TextButton_1 (ref)
+        l_TweenService_0:Create(l_TextButton_1, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+            BackgroundTransparency = 0, 
+            TextColor3 = Color3.fromRGB(255, 255, 255)
+        }):Play();
+    end);
+    l_TextButton_1.MouseLeave:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: l_TweenService_0 (ref), l_TextButton_1 (ref)
+        l_TweenService_0:Create(l_TextButton_1, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+            BackgroundTransparency = 0.1, 
+            TextColor3 = Color3.fromRGB(255, 255, 255)
+        }):Play();
+    end);
+    l_TextButton_0.MouseButton1Click:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: v12 (ref), v10 (ref), v39 (ref)
+        local v40 = nil;
+        v12 = v40;
+        if isfile(v10 .. ".json") then
+            delfile(v10 .. ".json");
+        end;
+        v39();
+    end);
+    l_TextButton_1.MouseButton1Click:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: v39 (ref)
+        v39();
+    end);
+    v37.Completed:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: v39 (ref)
+        v39();
+    end);
+end;
+local function v43() --[[ Line: 0 ]] --[[ Name:  ]]
+    -- upvalues: v11 (ref), v12 (ref), v13 (ref), v10 (ref), l_HttpService_0 (ref)
+    if v11 and v12 then
+        local v42 = {
+            language = v12, 
+            autoSave = v11, 
+            scale = v13
+        };
+        writefile(v10 .. ".json", l_HttpService_0:JSONEncode(v42));
+    end;
+end;
+local function v46() --[[ Line: 0 ]] --[[ Name:  ]]
+    -- upvalues: v10 (ref), l_HttpService_0 (ref), v12 (ref), v11 (ref), v13 (ref)
+    if isfile(v10 .. ".json") then
+        local l_status_1, l_result_1 = pcall(function() --[[ Line: 0 ]] --[[ Name:  ]]
+            -- upvalues: l_HttpService_0 (ref), v10 (ref)
+            return l_HttpService_0:JSONDecode(readfile(v10 .. ".json"));
+        end);
+        if l_status_1 and l_result_1 then
+            v12 = l_result_1.language;
+            v11 = l_result_1.autoSave or true;
+            v13 = l_result_1.scale or 1;
+            return l_result_1;
+        end;
+    end;
+    return nil;
+end;
+local function v49() --[[ Line: 0 ]] --[[ Name:  ]]
+    -- upvalues: v11 (ref), v12 (ref), v9 (ref), v41 (ref)
+    if v11 and v12 and v9[v12] then
+        spawn(function() --[[ Line: 0 ]] --[[ Name:  ]]
+            -- upvalues: v9 (ref), v12 (ref), v41 (ref)
+            wait(0.5);
+            local _, _ = pcall(function() --[[ Line: 0 ]] --[[ Name:  ]]
+                -- upvalues: v9 (ref), v12 (ref)
+                loadstring(game:HttpGet(v9[v12]))();
+            end);
+            wait(1);
+            v41();
+        end);
+        return true;
+    else
+        return false;
+    end;
+end;
+v46();
+if v49() then
+    return;
+else
+    local l_ScreenGui_1 = Instance.new("ScreenGui");
+    l_ScreenGui_1.Name = "KrasierHub_LanguageSelector";
+    l_ScreenGui_1.Parent = v8();
+    l_ScreenGui_1.ZIndexBehavior = Enum.ZIndexBehavior.Sibling;
+    pcall(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: l_ScreenGui_1 (ref)
+        l_ScreenGui_1.IgnoreGuiInset = true;
+    end);
+    local v51 = 320;
+    local v52 = 420;
+    local l_Frame_4 = Instance.new("Frame");
+    l_Frame_4.Name = "MainFrame";
+    l_Frame_4.Size = UDim2.new(0, v51, 0, v52);
+    l_Frame_4.Position = UDim2.new(0.5, -v51 / 2, 0.5, -v52 / 2);
+    l_Frame_4.BackgroundColor3 = Color3.fromRGB(20, 20, 35);
+    l_Frame_4.BackgroundTransparency = 0.02;
+    l_Frame_4.BorderSizePixel = 0;
+    l_Frame_4.Parent = l_ScreenGui_1;
+    local l_UICorner_5 = Instance.new("UICorner");
+    l_UICorner_5.CornerRadius = UDim.new(0, 20);
+    l_UICorner_5.Parent = l_Frame_4;
+    local l_Frame_5 = Instance.new("Frame");
+    l_Frame_5.Name = "ShadowFrame";
+    l_Frame_5.Size = UDim2.new(1, 50, 1, 50);
+    l_Frame_5.Position = UDim2.new(0, -25, 0, -20);
+    l_Frame_5.BackgroundColor3 = Color3.fromRGB(0, 0, 0);
+    l_Frame_5.BackgroundTransparency = 0.7;
+    l_Frame_5.ZIndex = l_Frame_4.ZIndex - 1;
+    l_Frame_5.BorderSizePixel = 0;
+    l_Frame_5.Parent = l_Frame_4;
+    local l_UICorner_6 = Instance.new("UICorner");
+    l_UICorner_6.CornerRadius = UDim.new(0, 25);
+    l_UICorner_6.Parent = l_Frame_5;
+    local l_UIGradient_1 = Instance.new("UIGradient");
+    l_UIGradient_1.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(80, 40, 120)), 
+        ColorSequenceKeypoint.new(0.3, Color3.fromRGB(40, 60, 100)), 
+        ColorSequenceKeypoint.new(0.7, Color3.fromRGB(60, 40, 110)), 
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 80, 130))
+    });
+    l_UIGradient_1.Rotation = 135;
+    l_UIGradient_1.Parent = l_Frame_4;
+    local l_UIStroke_4 = Instance.new("UIStroke");
+    l_UIStroke_4.Color = Color3.fromRGB(140, 160, 255);
+    l_UIStroke_4.Transparency = 0.15;
+    l_UIStroke_4.Thickness = 2.5;
+    l_UIStroke_4.ApplyStrokeMode = Enum.ApplyStrokeMode.Border;
+    l_UIStroke_4.Parent = l_Frame_4;
+    local l_UIGradient_2 = Instance.new("UIGradient");
+    l_UIGradient_2.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 120, 220)), 
+        ColorSequenceKeypoint.new(0.2, Color3.fromRGB(120, 220, 255)), 
+        ColorSequenceKeypoint.new(0.4, Color3.fromRGB(220, 255, 120)), 
+        ColorSequenceKeypoint.new(0.6, Color3.fromRGB(255, 220, 120)), 
+        ColorSequenceKeypoint.new(0.8, Color3.fromRGB(170, 120, 255)), 
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 120, 220))
+    });
+    l_UIGradient_2.Parent = l_UIStroke_4;
+    local v60 = 0;
+    local v62 = l_RunService_0.Heartbeat:Connect(function(v61) --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: v60 (ref), l_UIGradient_2 (ref), l_UIStroke_4 (ref)
+        v60 = v60 + v61;
+        l_UIGradient_2.Rotation = v60 * 60 % 360;
+        l_UIStroke_4.Transparency = 0.15 + math.sin(v60 * 3) * 0.08;
+    end);
+    local v63 = nil;
+    local v64 = nil;
+    local v65 = nil;
+    local function v68(v66) --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: v64 (ref), l_Frame_4 (ref), v65 (ref)
+        local v67 = v66.Position - v64;
+        l_Frame_4.Position = UDim2.new(v65.X.Scale, v65.X.Offset + v67.X, v65.Y.Scale, v65.Y.Offset + v67.Y);
+    end;
+    l_Frame_4.InputBegan:Connect(function(v69) --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: v63 (ref), v64 (ref), v65 (ref), l_Frame_4 (ref)
+        if v69.UserInputType == Enum.UserInputType.MouseButton1 or v69.UserInputType == Enum.UserInputType.Touch then
+            v63 = true;
+            v64 = v69.Position;
+            v65 = l_Frame_4.Position;
+            v69.Changed:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+                -- upvalues: v69 (ref), v63 (ref)
+                if v69.UserInputState == Enum.UserInputState.End then
+                    v63 = false;
+                end;
+            end);
+        end;
+    end);
+    l_UserInputService_0.InputChanged:Connect(function(v70) --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: v63 (ref), v68 (ref)
+        if (v70.UserInputType == Enum.UserInputType.MouseMovement or v70.UserInputType == Enum.UserInputType.Touch) and v63 then
+            v68(v70);
+        end;
+    end);
+    local l_TextLabel_1 = Instance.new("TextLabel");
+    l_TextLabel_1.Name = "Title";
+    l_TextLabel_1.Size = UDim2.new(1, -80, 0, 45);
+    l_TextLabel_1.Position = UDim2.new(0, 20, 0, 15);
+    l_TextLabel_1.BackgroundTransparency = 1;
+    l_TextLabel_1.Text = "KRASIER HUB";
+    l_TextLabel_1.TextColor3 = Color3.fromRGB(255, 255, 255);
+    l_TextLabel_1.TextSize = 20;
+    l_TextLabel_1.Font = Enum.Font.GothamBlack;
+    l_TextLabel_1.TextScaled = false;
+    l_TextLabel_1.Parent = l_Frame_4;
+    local l_UIStroke_5 = Instance.new("UIStroke");
+    l_UIStroke_5.Color = Color3.fromRGB(140, 180, 255);
+    l_UIStroke_5.Thickness = 1.2;
+    l_UIStroke_5.Transparency = 0.4;
+    l_UIStroke_5.Parent = l_TextLabel_1;
+    local l_TextLabel_2 = Instance.new("TextLabel");
+    l_TextLabel_2.Name = "Subtitle";
+    l_TextLabel_2.Size = UDim2.new(1, -40, 0, 25);
+    l_TextLabel_2.Position = UDim2.new(0, 20, 0, 60);
+    l_TextLabel_2.BackgroundTransparency = 1;
+    l_TextLabel_2.Text = "Select your language • Drag to move";
+    l_TextLabel_2.TextColor3 = Color3.fromRGB(180, 200, 255);
+    l_TextLabel_2.TextSize = 12;
+    l_TextLabel_2.Font = Enum.Font.GothamMedium;
+    l_TextLabel_2.TextScaled = false;
+    l_TextLabel_2.Parent = l_Frame_4;
+    local l_TextButton_2 = Instance.new("TextButton");
+    l_TextButton_2.Name = "CloseButton";
+    l_TextButton_2.Size = UDim2.new(0, 30, 0, 30);
+    l_TextButton_2.Position = UDim2.new(1, -35, 0, 10);
+    l_TextButton_2.BackgroundColor3 = Color3.fromRGB(220, 60, 80);
+    l_TextButton_2.BackgroundTransparency = 0.1;
+    l_TextButton_2.BorderSizePixel = 0;
+    l_TextButton_2.Text = "✕";
+    l_TextButton_2.TextColor3 = Color3.fromRGB(255, 255, 255);
+    l_TextButton_2.TextSize = 16;
+    l_TextButton_2.Font = Enum.Font.GothamBold;
+    l_TextButton_2.Parent = l_Frame_4;
+    local l_UICorner_7 = Instance.new("UICorner");
+    l_UICorner_7.CornerRadius = UDim.new(0, 15);
+    l_UICorner_7.Parent = l_TextButton_2;
+    local l_UIStroke_6 = Instance.new("UIStroke");
+    l_UIStroke_6.Color = Color3.fromRGB(255, 100, 120);
+    l_UIStroke_6.Thickness = 1.2;
+    l_UIStroke_6.Transparency = 0.3;
+    l_UIStroke_6.Parent = l_TextButton_2;
+    local l_Frame_6 = Instance.new("Frame");
+    l_Frame_6.Name = "AutoSaveFrame";
+    l_Frame_6.Size = UDim2.new(1, -40, 0, 38);
+    l_Frame_6.Position = UDim2.new(0, 20, 0, 90);
+    l_Frame_6.BackgroundColor3 = Color3.fromRGB(255, 255, 255);
+    l_Frame_6.BackgroundTransparency = 0.92;
+    l_Frame_6.BorderSizePixel = 0;
+    l_Frame_6.Parent = l_Frame_4;
+    local l_UICorner_8 = Instance.new("UICorner");
+    l_UICorner_8.CornerRadius = UDim.new(0, 10);
+    l_UICorner_8.Parent = l_Frame_6;
+    local l_UIStroke_7 = Instance.new("UIStroke");
+    l_UIStroke_7.Color = Color3.fromRGB(200, 220, 255);
+    l_UIStroke_7.Transparency = 0.6;
+    l_UIStroke_7.Thickness = 1;
+    l_UIStroke_7.ApplyStrokeMode = Enum.ApplyStrokeMode.Border;
+    l_UIStroke_7.Parent = l_Frame_6;
+    local l_TextLabel_3 = Instance.new("TextLabel");
+    l_TextLabel_3.Name = "AutoSaveLabel";
+    l_TextLabel_3.Size = UDim2.new(1, -55, 1, 0);
+    l_TextLabel_3.Position = UDim2.new(0, 15, 0, 0);
+    l_TextLabel_3.BackgroundTransparency = 1;
+    l_TextLabel_3.Text = "Auto-Save Settings";
+    l_TextLabel_3.TextColor3 = Color3.fromRGB(220, 230, 255);
+    l_TextLabel_3.TextSize = 12;
+    l_TextLabel_3.Font = Enum.Font.GothamMedium;
+    l_TextLabel_3.TextXAlignment = Enum.TextXAlignment.Left;
+    l_TextLabel_3.TextScaled = false;
+    l_TextLabel_3.Parent = l_Frame_6;
+    local l_TextButton_3 = Instance.new("TextButton");
+    l_TextButton_3.Name = "AutoSaveToggle";
+    l_TextButton_3.Size = UDim2.new(0, 40, 0, 20);
+    l_TextButton_3.Position = UDim2.new(1, -45, 0.5, -10);
+    l_TextButton_3.BackgroundColor3 = v11 and Color3.fromRGB(80, 200, 100) or Color3.fromRGB(120, 120, 140);
+    l_TextButton_3.BorderSizePixel = 0;
+    l_TextButton_3.Text = "";
+    l_TextButton_3.Parent = l_Frame_6;
+    local l_UICorner_9 = Instance.new("UICorner");
+    l_UICorner_9.CornerRadius = UDim.new(0, 10);
+    l_UICorner_9.Parent = l_TextButton_3;
+    local l_UIStroke_8 = Instance.new("UIStroke");
+    l_UIStroke_8.Color = v11 and Color3.fromRGB(120, 240, 140) or Color3.fromRGB(160, 160, 180);
+    l_UIStroke_8.Thickness = 1.2;
+    l_UIStroke_8.Transparency = 0.3;
+    l_UIStroke_8.Parent = l_TextButton_3;
+    local l_Frame_7 = Instance.new("Frame");
+    l_Frame_7.Name = "Indicator";
+    l_Frame_7.Size = UDim2.new(0, 16, 0, 16);
+    l_Frame_7.Position = v11 and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8);
+    l_Frame_7.BackgroundColor3 = Color3.fromRGB(255, 255, 255);
+    l_Frame_7.BorderSizePixel = 0;
+    l_Frame_7.Parent = l_TextButton_3;
+    local l_UICorner_10 = Instance.new("UICorner");
+    l_UICorner_10.CornerRadius = UDim.new(0, 8);
+    l_UICorner_10.Parent = l_Frame_7;
+    local l_UIStroke_9 = Instance.new("UIStroke");
+    l_UIStroke_9.Color = Color3.fromRGB(200, 200, 220);
+    l_UIStroke_9.Thickness = 1;
+    l_UIStroke_9.Transparency = 0.3;
+    l_UIStroke_9.Parent = l_Frame_7;
+    l_TextButton_3.MouseButton1Click:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: v11 (ref), l_TweenService_0 (ref), l_TextButton_3 (ref), l_UIStroke_8 (ref), l_Frame_7 (ref), v43 (ref), v10 (ref)
+        v11 = not v11;
+        l_TweenService_0:Create(l_TextButton_3, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+            BackgroundColor3 = v11 and Color3.fromRGB(80, 200, 100) or Color3.fromRGB(120, 120, 140)
+        }):Play();
+        l_TweenService_0:Create(l_UIStroke_8, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+            Color = v11 and Color3.fromRGB(120, 240, 140) or Color3.fromRGB(160, 160, 180)
+        }):Play();
+        l_TweenService_0:Create(l_Frame_7, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+            Position = v11 and UDim2.new(1, -18, 0.5, -8) or UDim2.new(0, 2, 0.5, -8)
+        }):Play();
+        if v11 then
+            v43();
+        elseif isfile(v10 .. ".json") then
+            delfile(v10 .. ".json");
+        end;
+    end);
+    local l_ScrollingFrame_0 = Instance.new("ScrollingFrame");
+    l_ScrollingFrame_0.Name = "LanguageScroll";
+    l_ScrollingFrame_0.Size = UDim2.new(1, -40, 1, -150);
+    l_ScrollingFrame_0.Position = UDim2.new(0, 20, 0, 140);
+    l_ScrollingFrame_0.BackgroundTransparency = 1;
+    l_ScrollingFrame_0.BorderSizePixel = 0;
+    l_ScrollingFrame_0.ScrollBarThickness = 8;
+    l_ScrollingFrame_0.ScrollBarImageColor3 = Color3.fromRGB(150, 170, 255);
+    l_ScrollingFrame_0.ScrollBarImageTransparency = 0.2;
+    l_ScrollingFrame_0.Parent = l_Frame_4;
+    local l_UIGridLayout_0 = Instance.new("UIGridLayout");
+    l_UIGridLayout_0.CellSize = UDim2.new(0, 260, 0, 45);
+    l_UIGridLayout_0.CellPadding = UDim2.new(0, 10, 0, 10);
+    l_UIGridLayout_0.HorizontalAlignment = Enum.HorizontalAlignment.Center;
+    l_UIGridLayout_0.SortOrder = Enum.SortOrder.Name;
+    l_UIGridLayout_0.Parent = l_ScrollingFrame_0;
+    local function v115(v89, v90) --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: l_UIGridLayout_0 (ref), v12 (ref), l_ScrollingFrame_0 (ref), l_TweenService_0 (ref), v43 (ref), l_Frame_4 (ref), l_UICorner_5 (ref), v62 (ref), l_ScreenGui_1 (ref), v41 (ref)
+        local l_TextButton_4 = Instance.new("TextButton");
+        l_TextButton_4.Name = v89;
+        l_TextButton_4.Size = l_UIGridLayout_0.CellSize;
+        l_TextButton_4.BackgroundColor3 = Color3.fromRGB(35, 35, 60);
+        l_TextButton_4.BackgroundTransparency = v12 == v89 and 0.1 or 0.5;
+        l_TextButton_4.BorderSizePixel = 0;
+        l_TextButton_4.Text = v89;
+        l_TextButton_4.TextColor3 = v12 == v89 and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(200, 200, 240);
+        l_TextButton_4.TextSize = 15;
+        l_TextButton_4.Font = Enum.Font.GothamBold;
+        l_TextButton_4.TextScaled = false;
+        l_TextButton_4.Parent = l_ScrollingFrame_0;
+        local l_UICorner_11 = Instance.new("UICorner");
+        l_UICorner_11.CornerRadius = UDim.new(0, 12);
+        l_UICorner_11.Parent = l_TextButton_4;
+        local l_Frame_8 = Instance.new("Frame");
+        l_Frame_8.Name = "ButtonShadow";
+        l_Frame_8.Size = UDim2.new(1, 8, 1, 8);
+        l_Frame_8.Position = UDim2.new(0, -4, 0, -3);
+        l_Frame_8.BackgroundColor3 = Color3.fromRGB(0, 0, 0);
+        l_Frame_8.BackgroundTransparency = 0.8;
+        l_Frame_8.ZIndex = l_TextButton_4.ZIndex - 1;
+        l_Frame_8.BorderSizePixel = 0;
+        l_Frame_8.Parent = l_TextButton_4;
+        local l_UICorner_12 = Instance.new("UICorner");
+        l_UICorner_12.CornerRadius = UDim.new(0, 14);
+        l_UICorner_12.Parent = l_Frame_8;
+        local l_UIStroke_10 = Instance.new("UIStroke");
+        l_UIStroke_10.Color = v12 == v89 and Color3.fromRGB(140, 200, 255) or Color3.fromRGB(100, 120, 200);
+        l_UIStroke_10.Transparency = v12 == v89 and 0.1 or 0.4;
+        l_UIStroke_10.Thickness = v12 == v89 and 2.5 or 1.2;
+        l_UIStroke_10.ApplyStrokeMode = Enum.ApplyStrokeMode.Border;
+        l_UIStroke_10.Parent = l_TextButton_4;
+        local l_UIStroke_11 = Instance.new("UIStroke");
+        l_UIStroke_11.Color = Color3.fromRGB(0, 220, 255);
+        l_UIStroke_11.Transparency = 1;
+        l_UIStroke_11.Thickness = 4;
+        l_UIStroke_11.ApplyStrokeMode = Enum.ApplyStrokeMode.Border;
+        l_UIStroke_11.Parent = l_TextButton_4;
+        local l_UIGradient_3 = Instance.new("UIGradient");
+        l_UIGradient_3.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 120, 220)), 
+            ColorSequenceKeypoint.new(0.5, Color3.fromRGB(120, 220, 255)), 
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(220, 255, 120))
+        });
+        l_UIGradient_3.Parent = l_UIStroke_11;
+        local l_Size_0 = l_TextButton_4.Size;
+        local v99 = UDim2.new(l_Size_0.X.Scale * 1.1, l_Size_0.X.Offset * 1.1, l_Size_0.Y.Scale * 1.1, l_Size_0.Y.Offset * 1.1);
+        local function v101() --[[ Line: 0 ]] --[[ Name:  ]]
+            -- upvalues: l_TweenService_0 (ref), l_TextButton_4 (ref), v99 (ref), l_UIStroke_10 (ref), l_UIStroke_11 (ref), l_Frame_8 (ref), l_UIGradient_3 (ref)
+            l_TweenService_0:Create(l_TextButton_4, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+                BackgroundTransparency = 0.05, 
+                TextColor3 = Color3.fromRGB(255, 255, 255), 
+                Size = v99
+            }):Play();
+            l_TweenService_0:Create(l_UIStroke_10, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+                Transparency = 0, 
+                Thickness = 3, 
+                Color = Color3.fromRGB(180, 240, 255)
+            }):Play();
+            l_TweenService_0:Create(l_UIStroke_11, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+                Transparency = 0.05, 
+                Thickness = 8
+            }):Play();
+            l_TweenService_0:Create(l_Frame_8, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+                BackgroundTransparency = 0.5, 
+                Size = UDim2.new(1, 16, 1, 16), 
+                Position = UDim2.new(0, -8, 0, -5)
+            }):Play();
+            spawn(function() --[[ Line: 0 ]] --[[ Name:  ]]
+                -- upvalues: l_UIGradient_3 (ref)
+                for v100 = 1, 20 do
+                    l_UIGradient_3.Rotation = v100 * 18 % 360;
+                    wait(0.02);
+                end;
+            end);
+        end;
+        local function v102() --[[ Line: 0 ]] --[[ Name:  ]]
+            -- upvalues: l_TweenService_0 (ref), l_TextButton_4 (ref), v12 (ref), v89 (ref), l_Size_0 (ref), l_UIStroke_10 (ref), l_UIStroke_11 (ref), l_Frame_8 (ref)
+            l_TweenService_0:Create(l_TextButton_4, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+                BackgroundTransparency = v12 == v89 and 0.1 or 0.5, 
+                TextColor3 = v12 == v89 and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(200, 200, 240), 
+                Size = l_Size_0
+            }):Play();
+            l_TweenService_0:Create(l_UIStroke_10, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+                Transparency = v12 == v89 and 0.1 or 0.4, 
+                Thickness = v12 == v89 and 2.5 or 1.2, 
+                Color = v12 == v89 and Color3.fromRGB(140, 200, 255) or Color3.fromRGB(100, 120, 200)
+            }):Play();
+            l_TweenService_0:Create(l_UIStroke_11, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+                Transparency = 1, 
+                Thickness = 4
+            }):Play();
+            l_TweenService_0:Create(l_Frame_8, TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+                BackgroundTransparency = 0.8, 
+                Size = UDim2.new(1, 8, 1, 8), 
+                Position = UDim2.new(0, -4, 0, -3)
+            }):Play();
+        end;
+        l_TextButton_4.MouseEnter:Connect(v101);
+        l_TextButton_4.MouseLeave:Connect(v102);
+        l_TextButton_4.MouseButton1Click:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+            -- upvalues: v12 (ref), v89 (ref), v43 (ref), l_Frame_4 (ref), l_UICorner_5 (ref), l_TweenService_0 (ref), v90 (ref), v62 (ref), l_ScreenGui_1 (ref), v41 (ref)
+            v12 = v89;
+            v43();
+            local l_Frame_9 = Instance.new("Frame");
+            l_Frame_9.Name = "LoadingFrame";
+            l_Frame_9.Size = UDim2.new(1, 0, 1, 0);
+            l_Frame_9.Position = UDim2.new(0, 0, 0, 0);
+            l_Frame_9.BackgroundColor3 = Color3.fromRGB(0, 0, 0);
+            l_Frame_9.BackgroundTransparency = 0.05;
+            l_Frame_9.Parent = l_Frame_4;
+            local l_UICorner_13 = Instance.new("UICorner");
+            l_UICorner_13.CornerRadius = l_UICorner_5.CornerRadius;
+            l_UICorner_13.Parent = l_Frame_9;
+            local l_UIGradient_4 = Instance.new("UIGradient");
+            l_UIGradient_4.Color = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(30, 30, 50)), 
+                ColorSequenceKeypoint.new(0.5, Color3.fromRGB(50, 30, 70)), 
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 50, 90))
+            });
+            l_UIGradient_4.Rotation = 45;
+            l_UIGradient_4.Parent = l_Frame_9;
+            local l_TextLabel_4 = Instance.new("TextLabel");
+            l_TextLabel_4.Size = UDim2.new(1, -40, 0, 45);
+            l_TextLabel_4.Position = UDim2.new(0, 20, 0.5, -22);
+            l_TextLabel_4.BackgroundTransparency = 1;
+            l_TextLabel_4.Text = "Loading " .. v89 .. "...";
+            l_TextLabel_4.TextColor3 = Color3.fromRGB(255, 255, 255);
+            l_TextLabel_4.TextSize = 18;
+            l_TextLabel_4.Font = Enum.Font.GothamBold;
+            l_TextLabel_4.TextScaled = false;
+            l_TextLabel_4.Parent = l_Frame_9;
+            local l_UIStroke_12 = Instance.new("UIStroke");
+            l_UIStroke_12.Color = Color3.fromRGB(140, 200, 255);
+            l_UIStroke_12.Thickness = 1.2;
+            l_UIStroke_12.Transparency = 0.2;
+            l_UIStroke_12.Parent = l_TextLabel_4;
+            local l_Frame_10 = Instance.new("Frame");
+            l_Frame_10.Name = "LoadingBar";
+            l_Frame_10.Size = UDim2.new(0.7, 0, 0, 5);
+            l_Frame_10.Position = UDim2.new(0.15, 0, 0.65, 0);
+            l_Frame_10.BackgroundColor3 = Color3.fromRGB(50, 50, 80);
+            l_Frame_10.BorderSizePixel = 0;
+            l_Frame_10.Parent = l_Frame_9;
+            local l_UICorner_14 = Instance.new("UICorner");
+            l_UICorner_14.CornerRadius = UDim.new(0, 3);
+            l_UICorner_14.Parent = l_Frame_10;
+            local l_Frame_11 = Instance.new("Frame");
+            l_Frame_11.Name = "LoadingProgress";
+            l_Frame_11.Size = UDim2.new(0, 0, 1, 0);
+            l_Frame_11.Position = UDim2.new(0, 0, 0, 0);
+            l_Frame_11.BackgroundColor3 = Color3.fromRGB(120, 200, 255);
+            l_Frame_11.BorderSizePixel = 0;
+            l_Frame_11.Parent = l_Frame_10;
+            local l_UICorner_15 = Instance.new("UICorner");
+            l_UICorner_15.CornerRadius = UDim.new(0, 3);
+            l_UICorner_15.Parent = l_Frame_11;
+            local l_UIGradient_5 = Instance.new("UIGradient");
+            l_UIGradient_5.Color = ColorSequence.new({
+                ColorSequenceKeypoint.new(0, Color3.fromRGB(120, 200, 255)), 
+                ColorSequenceKeypoint.new(0.5, Color3.fromRGB(160, 230, 255)), 
+                ColorSequenceKeypoint.new(1, Color3.fromRGB(220, 250, 255))
+            });
+            l_UIGradient_5.Parent = l_Frame_11;
+            l_TweenService_0:Create(l_TextLabel_4, TweenInfo.new(1.2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
+                TextTransparency = 0.2
+            }):Play();
+            l_TweenService_0:Create(l_Frame_11, TweenInfo.new(1.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+                Size = UDim2.new(1, 0, 1, 0)
+            }):Play();
+            spawn(function() --[[ Line: 0 ]] --[[ Name:  ]]
+                -- upvalues: v90 (ref), v62 (ref), l_ScreenGui_1 (ref), v41 (ref)
+                wait(1.8);
+                local _, _ = pcall(function() --[[ Line: 0 ]] --[[ Name:  ]]
+                    -- upvalues: v90 (ref)
+                    loadstring(game:HttpGet(v90))();
+                end);
+                if v62 then
+                    v62:Disconnect();
+                end;
+                l_ScreenGui_1:Destroy();
+                wait(1);
+                v41();
+            end);
+        end);
+        return l_TextButton_4;
+    end;
+    for v116, v117 in pairs(v9) do
+        v115(v116, v117);
+    end;
+    local function v119() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: l_UIGridLayout_0 (ref), l_ScrollingFrame_0 (ref)
+        local l_AbsoluteContentSize_0 = l_UIGridLayout_0.AbsoluteContentSize;
+        l_ScrollingFrame_0.CanvasSize = UDim2.new(0, l_AbsoluteContentSize_0.X, 0, l_AbsoluteContentSize_0.Y + 20);
+    end;
+    l_UIGridLayout_0:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(v119);
+    v119();
+    l_Frame_4.Position = UDim2.new(0.5, -v51 / 2, 1.2, 0);
+    l_TweenService_0:Create(l_Frame_4, TweenInfo.new(0.8, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Position = UDim2.new(0.5, -v51 / 2, 0.5, -v52 / 2)
+    }):Play();
+    l_TextButton_2.MouseButton1Click:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+        -- upvalues: l_TweenService_0 (ref), l_Frame_4 (ref), v51 (ref), v62 (ref), l_ScreenGui_1 (ref)
+        local v120 = l_TweenService_0:Create(l_Frame_4, TweenInfo.new(0.6, Enum.EasingStyle.Back, Enum.EasingDirection.In), {
+            Position = UDim2.new(0.5, -v51 / 2, 1.2, 0)
+        });
+        v120:Play();
+        v120.Completed:Connect(function() --[[ Line: 0 ]] --[[ Name:  ]]
+            -- upvalues: v62 (ref), l_ScreenGui_1 (ref)
+            if v62 then
+                v62:Disconnect();
+            end;
+            l_ScreenGui_1:Destroy();
+        end);
+    end);
+    return;
+end;
